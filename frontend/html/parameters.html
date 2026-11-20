@@ -132,7 +132,7 @@
                                                 </label>
 
                                                 <div v-if="isBoolean(param)">
-                                                    <input type="hidden" :id="'var'+param.name" :name="'var'+param.name" :value="0">
+                                                    <input type="hidden" :name="'var'+param.name" :value="0">
                                                     <div class="form-check form-switch form-switch-lg">
                                                     <input class="form-check-input"
                                                            type="checkbox"
@@ -142,7 +142,6 @@
                                                            value="1"
                                                            @change="param.value = 1-param.value"
                                                            :checked="param.value != 0 ? 'checked' : null">
-                                                    <label class="form-check-label" :for="'var'+param.name"></label>
                                                     </div>
                                                 </div>
                                                 <div v-else-if="param.type === 5 && param.options">
