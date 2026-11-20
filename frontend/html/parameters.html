@@ -10,7 +10,7 @@
     .form-control-lg.form-select {
         font-size: 1.25rem;
     }
-    
+
     /* Custom CSS for larger form switches */
     .form-switch-lg .form-check-input {
         width: 5rem;
@@ -47,7 +47,7 @@
         .card-body {
             --bs-bg-opacity: 1;
             background-color: rgba(var(--bs-light-rgb), var(--bs-bg-opacity)) !important;
-            border-color: var(--bs-card-border-color) !important;            
+            border-color: var(--bs-card-border-color) !important;
         }
     }
 </style>
@@ -142,7 +142,7 @@
                                                            value="1"
                                                            @change="param.value = 1-param.value"
                                                            :checked="param.value != 0 ? 'checked' : null">
-                                                    <label class="form-check-label" for="pid_toggle"></label>
+                                                    <label class="form-check-label" :for="'var'+param.name"></label>
                                                     </div>
                                                 </div>
                                                 <div v-else-if="param.type === 5 && param.options">
@@ -181,8 +181,8 @@
                                                            :id="'var'+param.name"
                                                            :name="'var'+param.name"
                                                            v-model="param.value">
-                                                    <span v-if="param.value < param.min" class="text-danger small">Value is too high!</span>
-                                                    <span v-if="param.value > param.max" class="text-danger small">Value is too low!</span>
+                                                    <span v-if="param.value < param.min" class="text-danger small">Value is too low!</span>
+                                                    <span v-if="param.value > param.max" class="text-danger small">Value is too high!</span>
                                                 </div>
                                             </div>
                                         </template>
