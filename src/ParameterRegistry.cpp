@@ -14,6 +14,7 @@ extern double aggTn;
 extern double aggTv;
 extern double aggIMax;
 extern double steamKp;
+extern double steamTv;
 extern double brewSetpoint;
 extern double brewTempOffset;
 extern double brewPidDelay;
@@ -166,7 +167,19 @@ void ParameterRegistry::initialize(Config& config) {
         &steamKp,
         PID_KP_STEAM_MIN,
         PID_KP_STEAM_MAX,
-        "Proportional gain for the steaming mode (I or D are not used)"
+        "Proportional gain for the steaming mode (the I term is not used)"
+    );
+
+    addNumericConfigParam<double>(
+        "pid.steam.tv",
+        "Steam Tv (=Kd/Kp)",
+        kDouble,
+        sPIDSection,
+        117,
+        &steamTv,
+        PID_TV_STEAM_MIN,
+        PID_TV_STEAM_MAX,
+        "Differential time constant (in seconds) for the steaming mode. Adds damping to reduce overshoot when heating up to the steam setpoint. 0 disables the D term (pure P control)."
     );
 
     // Temperature Section
