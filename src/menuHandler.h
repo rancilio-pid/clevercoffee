@@ -164,36 +164,36 @@ inline int32_t encoderDivisor = 4;
 inline void menuInputInit() {
     activeMenuInput = config.get<int>("hardware.oled.menu.input");
     LOGF(DEBUG, "menuInputInit() activeMenuInput: %d", activeMenuInput);
-    LOGF(DEBUG, "enter: %d, A: %d B: %d", PIN_MENU_ENTER, PIN_MENU_OUT_A, PIN_MENU_OUT_B);
+    LOGF(DEBUG, "enter: %d, A: %d B: %d", PIN_ROTARY_SW, PIN_ROTARY_CLK, PIN_ROTARY_DT);
     switch (activeMenuInput) {
         case MENUINPUT::BUTTONS:
             LOG(DEBUG, "Using rotary encoder for menu input");
-            menuEnterPin = new GPIOPin(PIN_MENU_ENTER, GPIOPin::IN_PULLUP);
-            menuUpPin = new GPIOPin(PIN_MENU_OUT_A, GPIOPin::IN_PULLUP);
-            menuDownPin = new GPIOPin(PIN_MENU_OUT_B, GPIOPin::IN_PULLUP);
+            menuEnterPin = new GPIOPin(PIN_ROTARY_SW, GPIOPin::IN_PULLUP);
+            menuUpPin = new GPIOPin(PIN_ROTARY_CLK, GPIOPin::IN_PULLUP);
+            menuDownPin = new GPIOPin(PIN_ROTARY_DT, GPIOPin::IN_PULLUP);
 
             button_events = pulled_button_init(PIN_BIT(menuEnterPin->getPinNumber()) | PIN_BIT(menuUpPin->getPinNumber()) | PIN_BIT(menuDownPin->getPinNumber()), GPIO_PULLUP_ONLY);
 
             break;
         case MENUINPUT::ROTARY:
             LOG(DEBUG, "Using rotary encoder for menu input");
-            menuEnterPin = new GPIOPin(PIN_MENU_ENTER, GPIOPin::IN_PULLUP);
-            menuUpPin = new GPIOPin(PIN_MENU_OUT_A, GPIOPin::IN_PULLUP);
-            menuDownPin = new GPIOPin(PIN_MENU_OUT_B, GPIOPin::IN_PULLUP);
+            menuEnterPin = new GPIOPin(PIN_ROTARY_SW, GPIOPin::IN_PULLUP);
+            menuUpPin = new GPIOPin(PIN_ROTARY_CLK, GPIOPin::IN_PULLUP);
+            menuDownPin = new GPIOPin(PIN_ROTARY_DT, GPIOPin::IN_PULLUP);
 
             encoder.useInternalWeakPullResistors = puType::up;
 
             switch (config.get<int>("hardware.oled.menu.encoder_type")) {
                 case MENUENCODER::FULL_QUAD:
-                    encoder.attachFullQuad(PIN_MENU_OUT_A, PIN_MENU_OUT_B);
+                    encoder.attachFullQuad(PIN_ROTARY_CLK, PIN_ROTARY_DT);
                     encoderDivisor = 4;
                     break;
                 case MENUENCODER::HALF_QUAD:
-                    encoder.attachHalfQuad(PIN_MENU_OUT_A, PIN_MENU_OUT_B);
+                    encoder.attachHalfQuad(PIN_ROTARY_CLK, PIN_ROTARY_DT);
                     encoderDivisor = 2;
                     break;
                 case MENUENCODER::SINGLE_EDGE:
-                    encoder.attachSingleEdge(PIN_MENU_OUT_A, PIN_MENU_OUT_B);
+                    encoder.attachSingleEdge(PIN_ROTARY_CLK, PIN_ROTARY_DT);
                     encoderDivisor = 1;
                     break;
             }
